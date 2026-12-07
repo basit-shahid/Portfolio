@@ -3,28 +3,29 @@ import BgGrid from "@/components/assets/BgGrid.astro";
 
 const services = [
   {
-    icon: `<line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>`,
+    iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg",
     title: "Strengthening the Foundation",
     tag: "Core CS",
     description:
       "Deepening my grasp of core computer science — currently pushing further into Trees, Graphs, and Dynamic Programming while leveling up my Node.js skills to complement the Laravel based backend work I already do.",
   },
   {
-    icon: `<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>`,
+    iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+    forceWhite: true,
     title: "Building Real, Complete Projects",
     tag: "Shipping",
     description:
       "I’m moving beyond small scripts to build complete, end-to-end applications. My focus is on creating polished, functional systems that solve real problems — with clean code, solid architecture, and attention to detail.",
   },
   {
-    icon: `<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>`,
+    iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
     title: "Exploring Tooling & Systems",
     tag: "Tooling",
     description:
       "I’m diving into developer tools, CLIs, and systems-level utilities. The goal is to build software that improves workflows, automates repetitive tasks, and operates with speed and precision at a lower level.",
   },
   {
-    icon: `<rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>`,
+    iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
     title: "Backend & API Architecture",
     tag: "APIs",
     description:
@@ -64,7 +65,7 @@ const services = [
 
   <div id="goals-grid" class="max-w-7xl mx-auto gap-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 px-8 pb-16 card-perspective relative z-10">
     {
-      services.map(({ icon, title, tag, description }, index) => (
+      services.map(({ iconUrl, forceWhite, title, tag, description }, index) => (
         /* Outer Container protected and handles bounce classes */
         <div
           class="w-full h-80 unique-card-container goals-bounce-card cursor-pointer"
@@ -82,16 +83,11 @@ const services = [
               <div class="relative flex items-center justify-center animate-pulse-slow">
                 <div class="absolute inset-0 rounded-full bg-orange-500/10 blur-xl scale-150" />
                 <div class="relative w-20 h-20 rounded-2xl bg-zinc-950/80 border border-orange-500/20 flex items-center justify-center shadow-[0_0_25px_-5px_rgba(234,88,12,0.35)]">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="w-9 h-9 text-orange-500"
-                    set:html={icon}
+                  <img
+                    src={iconUrl}
+                    alt={`${tag} icon`}
+                    class={`w-14 h-14 object-contain ${forceWhite ? 'icon-force-white' : ''}`}
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -109,16 +105,10 @@ const services = [
                 <div>
                   <div class="flex items-center gap-4">
                     <div class="p-2 bg-zinc-950 rounded-lg border border-white/10 shrink-0 flex items-center justify-center w-11 h-11 shadow-md">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="w-5 h-5 text-orange-500"
-                        set:html={icon}
+                      <img
+                        src={iconUrl}
+                        alt={`${tag} icon`}
+                        class={`w-7 h-7 object-contain ${forceWhite ? 'icon-force-white' : ''}`}
                       />
                     </div>
 
@@ -149,6 +139,10 @@ const services = [
 </section>
 
 <style>
+  .icon-force-white {
+    filter: brightness(0) invert(1);
+  }
+
   .goals-pin-wrap {
     position: relative;
     background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(234,88,12,0.05), transparent 60%);
